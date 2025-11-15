@@ -1,0 +1,336 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ product.product_name }} — Детали товара</title>
+<style>
+/*
+Цветовая палитра:
+- Бежевый светлый: #dfd0b1
+- Песочный: #af906a
+- Бирюзовый яркий: #3beaef
+- Серо-синий: #3d7282
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #3d7282 0%, #2a5360 100%);
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: linear-gradient(145deg, #dfd0b1, #af906a);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(59, 234, 239, 0.2);
+    color: #3d7282;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #3beaef;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+        transparent 30%,
+        rgba(59, 234, 239, 0.1) 50%,
+        transparent 70%);
+    animation: containerShine 6s infinite;
+    pointer-events: none;
+}
+
+@keyframes containerShine {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.product-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.product-image {
+    flex: 1 1 350px;
+    max-width: 350px;
+}
+
+.product-image img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid #3beaef;
+    box-shadow: 0 10px 30px rgba(59, 234, 239, 0.3);
+    transition: all 0.4s ease;
+}
+
+.product-image img:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(59, 234, 239, 0.5),
+        0 0 50px rgba(59, 234, 239, 0.3);
+}
+
+.product-info {
+    flex: 2 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.product-info h2 {
+    margin: 0;
+    color: #3beaef;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.product-info p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    color: #3d7282;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.product-info p strong {
+    color: #3beaef;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 10px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.badge.new {
+    background: linear-gradient(135deg, #3beaef, #3d7282);
+    color: #dfd0b1;
+    border: 2px solid #3beaef;
+}
+
+.badge.used {
+    background: linear-gradient(135deg, #af906a, #dfd0b1);
+    color: #3d7282;
+    border: 2px solid #af906a;
+}
+
+.badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 234, 239, 0.4);
+}
+
+.description-box {
+    background: rgba(61, 114, 130, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #3beaef;
+    backdrop-filter: blur(5px);
+    margin: 15px 0;
+}
+
+.description-box p {
+    font-style: italic;
+    color: #3d7282;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.buttons a {
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.buttons a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.buttons a:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.buttons .update {
+    background: linear-gradient(135deg, #3beaef, #3d7282);
+    color: #dfd0b1;
+    border: 3px solid #3beaef;
+    box-shadow: 0 10px 30px rgba(59, 234, 239, 0.4);
+}
+
+.buttons .update:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(59, 234, 239, 0.6),
+        0 0 50px rgba(59, 234, 239, 0.3);
+    color: #fff;
+}
+
+.buttons .delete {
+    background: linear-gradient(135deg, #ff6b6b, #ff4444);
+    color: #fff;
+    border: 3px solid #ff6b6b;
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+}
+
+.buttons .delete:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(255, 107, 107, 0.6),
+        0 0 50px rgba(255, 107, 107, 0.3);
+}
+
+.buttons .back {
+    background: linear-gradient(135deg, #dfd0b1, #af906a);
+    color: #3d7282;
+    border: 3px solid #af906a;
+    box-shadow: 0 10px 30px rgba(175, 144, 106, 0.4);
+}
+
+.buttons .back:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(175, 144, 106, 0.6),
+        0 0 50px rgba(175, 144, 106, 0.3);
+    border-color: #3beaef;
+    color: #3beaef;
+}
+
+.date-info {
+    font-size: 0.9rem;
+    color: #af906a;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+        margin: 20px auto;
+    }
+
+    .product-header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-image {
+        max-width: 100%;
+    }
+
+    .product-info {
+        text-align: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .buttons a {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="product-header">
+    <div class="product-image">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+      {% else %}
+        <img src="https://picsum.photos/400/300?random=1" alt="Нет изображения">
+      {% endif %}
+    </div>
+
+    <div class="product-info">
+      <h2>{{ product.product_name }}</h2>
+
+      <p><strong>💰 Цена:</strong> {{ product.price }} $</p>
+      <p><strong>📞 Телефон:</strong> {{ product.phone_number }}</p>
+
+      {% if product.product_type %}
+        <span class="badge new">✨ Новый</span>
+      {% else %}
+        <span class="badge used">🔄 Б/У</span>
+      {% endif %}
+
+      <div class="description-box">
+        <p><strong>📝 Описание:</strong> {{ product.description }}</p>
+      </div>
+
+      <p class="date-info">📅 Создано: {{ product.created_date }}</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <a href="{% url 'product_update' product.pk %}" class="update">✏️ UPDATE</a>
+    <a href="{% url 'product_delete' product.pk %}" class="delete">🗑️ DELETE</a>
+    <a href="{% url 'product_list' %}" class="back">← BACK</a>
+  </div>
+</div>
+
+</body>
+</html>

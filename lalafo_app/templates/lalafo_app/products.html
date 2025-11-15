@@ -1,0 +1,429 @@
+ {% load static %}
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КАТАЛОГ ТОВАРОВ</title>
+<style>
+/*
+Цветовая палитра:
+- Бежевый светлый: #dfd0b1
+- Песочный: #af906a
+- Бирюзовый яркий: #3beaef
+- Серо-синий: #3d7282
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #3d7282 0%, #2a5360 100%);
+  color: #dfd0b1;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #af906a, #3d7282);
+  color: #dfd0b1;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(59, 234, 239, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 234, 239, 0.1), transparent);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  to { left: 100%; }
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+  color: #dfd0b1;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header input {
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  border: 2px solid #3beaef;
+  outline: none;
+  width: 300px;
+  background-color: rgba(61, 114, 130, 0.5);
+  color: #dfd0b1;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+header input:focus {
+  border-color: #3beaef;
+  transform: scale(1.05);
+  background-color: rgba(61, 114, 130, 0.8);
+  box-shadow: 0 0 15px rgba(59, 234, 239, 0.3);
+}
+
+header input::placeholder {
+  color: #af906a;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2.5rem;
+  padding: 3rem 2rem;
+  perspective: 1500px;
+}
+
+.card {
+  background: linear-gradient(145deg, #af906a, #dfd0b1);
+  border-radius: 25px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  height: 100%;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg,
+    transparent 30%,
+    rgba(59, 234, 239, 0.1) 50%,
+    transparent 70%);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-20px) rotateX(8deg) scale(1.05);
+  border-color: #3beaef;
+  box-shadow:
+    0 25px 50px rgba(59, 234, 239, 0.3),
+    0 0 30px rgba(59, 234, 239, 0.2),
+    inset 0 0 20px rgba(59, 234, 239, 0.1);
+}
+
+.card:nth-child(3n+1):hover {
+  transform: translateY(-20px) rotateY(-5deg) scale(1.05);
+}
+
+.card:nth-child(3n+2):hover {
+  transform: translateY(-20px) rotateX(8deg) scale(1.05);
+}
+
+.card:nth-child(3n+3):hover {
+  transform: translateY(-20px) rotateY(5deg) scale(1.05);
+}
+
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  background: linear-gradient(135deg, #3d7282, #3beaef);
+  flex-shrink: 0;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.card:hover img {
+  transform: scale(1.2) rotate(3deg);
+  filter: contrast(1.2) saturate(1.3) brightness(1.1);
+}
+
+.card-image-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(61, 114, 130, 0.4) 50%,
+    rgba(175, 144, 106, 0.8) 100%);
+  pointer-events: none;
+}
+
+.card-content {
+  padding: 1.8rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #dfd0b1 0%, #af906a 100%);
+  min-height: 0;
+}
+
+.title {
+  color: #3d7282;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3beaef, #3d7282);
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+
+.card:hover .title::after {
+  width: 100%;
+}
+
+.title a {
+  color: #3d7282;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.card:hover .title a {
+  color: #3beaef;
+  text-shadow: 0 0 10px rgba(59, 234, 239, 0.5);
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #3beaef, #3d7282);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+  animation: priceFloat 3s ease-in-out infinite;
+}
+
+@keyframes priceFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.desc {
+  font-size: 0.95rem;
+  color: #3d7282;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  max-height: 4.8em;
+}
+
+.card:hover .desc {
+  color: #2a5360;
+}
+
+.product-badge {
+  position: absolute;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  backdrop-filter: blur(15px);
+  animation: badgeFloat 3s ease-in-out infinite;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+.badge-new {
+  background: linear-gradient(135deg, rgba(59, 234, 239, 0.95), rgba(61, 114, 130, 0.95));
+  color: #dfd0b1;
+  border: 2px solid #3beaef;
+  box-shadow: 0 5px 25px rgba(59, 234, 239, 0.5);
+}
+
+.badge-used {
+  background: linear-gradient(135deg, rgba(175, 144, 106, 0.95), rgba(223, 208, 177, 0.95));
+  color: #3d7282;
+  border: 2px solid #af906a;
+  box-shadow: 0 5px 25px rgba(175, 144, 106, 0.5);
+}
+
+.add-btn {
+  display: inline-block;
+  padding: 18px 45px;
+  color: #dfd0b1;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 3px solid #3beaef;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #3beaef, #3d7282);
+  background-size: 200% 200%;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  letter-spacing: 3px;
+  margin: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(59, 234, 239, 0.4);
+  animation: btnGlow 2s ease-in-out infinite;
+}
+
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(59, 234, 239, 0.4); }
+  50% { box-shadow: 0 10px 40px rgba(59, 234, 239, 0.6); }
+}
+
+.add-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(223, 208, 177, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.add-btn:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.add-btn:hover {
+  background-position: 100% 0;
+  border-color: #dfd0b1;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:
+    0 15px 40px rgba(59, 234, 239, 0.6),
+    0 0 50px rgba(59, 234, 239, 0.3);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+    padding: 2rem 1rem;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  header input {
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>КАТАЛОГ ТОВАРОВ</h1>
+<input type="text" placeholder="🔍 Поиск товаров..." />
+</header>
+
+<main class="container">
+{% for i in products %}
+<div class="card">
+    {% if i.product_type %}
+        <div class="product-badge badge-new">NEW</div>
+    {% else %}
+        <div class="product-badge badge-used">Б/У</div>
+    {% endif %}
+
+    <div class="card-image-wrapper">
+        {% if i.image %}
+            <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+        {% else %}
+            <img src="{% static 'no-image.png' %}" alt="Нет изображения">
+        {% endif %}
+    </div>
+
+    <div class="card-content">
+        <div class="title">
+            <a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a>
+        </div>
+        <div class="price">{{ i.price }} $</div>
+        <div class="desc">{{ i.description }}</div>
+    </div>
+</div>
+{% empty %}
+<p style="color:#dfd0b1; text-align: center; font-size: 1.2rem;">Нет товаров.</p>
+{% endfor %}
+</main>
+
+<a href="{% url 'product_create' %}" class="add-btn">＋ ADD</a>
+
+</body>
+</html>

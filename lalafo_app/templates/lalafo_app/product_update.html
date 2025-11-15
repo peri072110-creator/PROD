@@ -1,0 +1,339 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Product</title>
+<style>
+/*
+Цветовая палитра:
+- Бежевый светлый: #dfd0b1
+- Песочный: #af906a
+- Бирюзовый яркий: #3beaef
+- Серо-синий: #3d7282
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #3d7282 0%, #2a5360 100%);
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: linear-gradient(145deg, #dfd0b1, #af906a);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(59, 234, 239, 0.2);
+    color: #3d7282;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #3beaef;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+        transparent 30%,
+        rgba(59, 234, 239, 0.1) 50%,
+        transparent 70%);
+    animation: formShine 6s infinite;
+    pointer-events: none;
+}
+
+@keyframes formShine {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #3beaef;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Стили для меток (labels) */
+.form-container label {
+    display: block;
+    color: #3d7282;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Поля формы */
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 0 0 25px 0;
+    border: 2px solid #3beaef;
+    border-radius: 15px;
+    background: rgba(61, 114, 130, 0.15);
+    color: #3d7282;
+    font-size: 16px;
+    transition: all 0.4s ease;
+    font-family: inherit;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(5px);
+}
+
+.form-container input::placeholder,
+.form-container textarea::placeholder {
+    color: #af906a;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    outline: none;
+    background: rgba(59, 234, 239, 0.1);
+    border-color: #3beaef;
+    transform: translateY(-2px);
+    box-shadow:
+        0 5px 20px rgba(59, 234, 239, 0.3),
+        0 0 30px rgba(59, 234, 239, 0.2);
+}
+
+.form-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Стили для input[type="file"] */
+.form-container input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #af906a, #dfd0b1);
+    border: 2px dashed #3beaef;
+}
+
+.form-container input[type="file"]:hover {
+    background: linear-gradient(135deg, #dfd0b1, #af906a);
+    border-style: solid;
+}
+
+/* Контейнер для кнопок */
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Кнопка SAVE */
+.save-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    color: #dfd0b1;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 3px solid #3beaef;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #3beaef, #3d7282);
+    background-size: 200% 200%;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(59, 234, 239, 0.4);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.save-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(223, 208, 177, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.save-btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.save-btn:hover {
+    background-position: 100% 0;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(59, 234, 239, 0.6),
+        0 0 50px rgba(59, 234, 239, 0.3);
+    color: #fff;
+}
+
+/* Кнопка BACK */
+.back-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    color: #3d7282;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 3px solid #af906a;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #dfd0b1, #af906a);
+    background-size: 200% 200%;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(175, 144, 106, 0.4);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(59, 234, 239, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.back-btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.back-btn:hover {
+    background-position: 100% 0;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 15px 40px rgba(175, 144, 106, 0.6),
+        0 0 50px rgba(175, 144, 106, 0.3);
+    border-color: #3beaef;
+    color: #3beaef;
+}
+
+/* Улучшенные стили для параграфов формы */
+.form-container p {
+    position: relative;
+    z-index: 1;
+}
+
+/* Checkbox и Radio стили */
+.form-container input[type="checkbox"],
+.form-container input[type="radio"] {
+    width: auto;
+    margin-right: 10px;
+    accent-color: #3beaef;
+}
+
+/* Helptext */
+.form-container .helptext {
+    display: block;
+    font-size: 0.85rem;
+    color: #af906a;
+    margin-top: -15px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Ошибки валидации */
+.form-container .errorlist {
+    list-style: none;
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ff6b6b;
+}
+
+/* Текущее изображение */
+.current-image {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(61, 114, 130, 0.1);
+    border-radius: 12px;
+    border: 2px solid #3beaef;
+}
+
+.current-image img {
+    max-width: 200px;
+    border-radius: 10px;
+    border: 2px solid #3beaef;
+    box-shadow: 0 5px 15px rgba(59, 234, 239, 0.2);
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 30px 25px;
+        margin: 20px auto;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .save-btn,
+    .back-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>✏️ UPDATE PRODUCT</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="button-container">
+            <button type="submit" class="save-btn">💾 SAVE</button>
+            <a href="{% url 'product_list' %}" class="back-btn">← BACK</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

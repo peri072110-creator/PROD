@@ -1,0 +1,149 @@
+
+    <h1>Все категории</h1>
+
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        a {
+            font-size: 2.2rem;
+            color: #222;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+
+        .category-card h3 {
+            font-size: 1.1rem;
+            color: #0a0a0a;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .category-card img {
+            width: 90px;
+            height: auto;
+            margin-top: 10px;
+        }
+
+        /* Разные фоны для карточек */
+        .bg-blue { background-color: #e8f7ff; }
+        .bg-pink { background-color: #f6ecff; }
+        .bg-yellow { background-color: #fff9e6; }
+        .bg-green { background-color: #e8fff0; }
+        .bg-orange { background-color: #fff3e8; }
+        .bg-purple { background-color: #f4f0ff; }
+    </style>
+</head>
+<body>
+
+
+    <div class="category-container">
+        <div class="category-card bg-blue">
+            <h3>транспорт</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/743/743007.png" alt="Транспорт">
+        </div>
+
+        <div class="category-card bg-pink">
+         <h3>home</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/619/619034.png" alt="Недвижимость">
+        </div>
+
+        <div class="category-card bg-yellow">
+            <h3>Услуги</h3>
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3303/3303625.png" alt="Услуги">
+        </div>
+
+        <div class="category-card bg-green">
+            <h3>Дом и сад</h3>
+
+            <img src="https://cdn-icons-png.flaticon.com/512/263/263115.png" alt="Дом и сад">
+        </div>
+
+        <div class="category-card bg-blue">
+            <h3>Ремонт и строительство</h3>
+
+            <img src="https://cdn-icons-png.flaticon.com/512/806/806476.png" alt="Ремонт">
+        </div>
+
+        <div class="category-card bg-orange">
+            <h3>Техника и электроника</h3>
+
+            <img src="https://cdn-icons-png.flaticon.com/512/1047/1047711.png" alt="Электроника">
+        </div>
+
+        <div class="category-card bg-green">
+            <h3>Работа</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="Работа">
+        </div>
+
+        <div class="category-card bg-purple">
+            <h3>Личные вещи</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/892/892692.png" alt="Одежда">
+        </div>
+
+        <div class="category-card bg-green">
+            <h3>Животные</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Животные">
+        </div>
+
+        <div class="category-card bg-orange">
+            <h3>Оборудование для бизнеса</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/5892/5892061.png" alt="Оборудование">
+        </div>
+
+        <div class="category-card bg-blue">
+            <h3>Детский мир</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/2271/2271062.png" alt="Детский мир">
+        </div>
+
+        <div class="category-card bg-pink">
+            <h3>Медтовары</h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png" alt="Медтовары">
+        </div>
+    </div>
+
+
+    {% for i in categories %}
+
+
+<div class="product-card">
+    <h3>{{ product.price }} KGS</h3>
+    <p>{{ product.product_name }}</p>
+</div>
+
+
+     {% endfor %}
